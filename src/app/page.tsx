@@ -1,103 +1,156 @@
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Calendar, Clock, Gift, MapPin, Send } from "lucide-react";
 import Image from "next/image";
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+const DetailItem = ({
+  icon: Icon,
+  title,
+  children,
+}: {
+  icon: React.ElementType;
+  title: string;
+  children: React.ReactNode;
+}) => (
+  <div className="flex flex-col items-center gap-4">
+    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
+      <Icon className="h-8 w-8 text-primary-foreground" />
+    </div>
+    <div className="text-center">
+      <h3 className="text-xl font-headline font-bold text-primary-foreground/90">
+        {title}
+      </h3>
+      <p className="text-muted-foreground">{children}</p>
+    </div>
+  </div>
+);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+export default function Home() {
+  // Replace with the host's actual WhatsApp number
+  const whatsappNumber = "526645701664";
+  const rsvpMessage = encodeURIComponent("¡Hola! Confirmo mi asistencia.");
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${rsvpMessage}`;
+
+  return (
+    <div className="bg-background min-h-screen font-body text-gray-800">
+      <main className="container mx-auto max-w-5xl  animation-fade-in">
+        {/* Welcome Screen  px-4 py-8 md:py-16 */}
+        <section className="text-center mb-16 md:mb-24">
+          <video controls={false} autoPlay playsInline loop>
+            <source src="/Baby.mp4" type="video/mp4" />
+          </video>
+          {/* <div className="inline-block rounded-full bg-secondary p-4 mb-6 shadow-sm">
+            <PartyPopper className="h-12 w-12 text-primary" />
+          </div>
+          <h1 className="text-5xl md:text-7xl font-headline text-primary-foreground/90 font-bold mb-4">
+            Bienvenida dulce bebé
+          </h1>
+          <p className="text-2xl md:text-3xl text-muted-foreground mb-4">
+            Un baby shower para nuestra pequeña.
+          </p>
+          <p className="max-w-2xl mx-auto text-lg leading-relaxed">
+            Únete a nosotros para un día mágico en el Bosque de los Cien Acres
+            para celebrar la próxima llegada de nuestra dulce bebé.
+          </p> */}
+        </section>
+
+        {/* Invitation Details */}
+        <div className="px-4 py-8 md:py-16">
+          <Card className="mb-12 md:mb-20 bg-card/90 backdrop-blur-sm border-primary/20 shadow-lg overflow-hidden">
+            <div className="relative h-48 md:h-64 w-full">
+              <Image
+                src="/header.png"
+                alt="Winnie the Pooh themed landscape"
+                data-ai-hint="winnie pooh landscape"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
+            </div>
+            <CardContent className="grid md:grid-cols-3 gap-8 text-center p-8 md:p-12 -mt-16 relative z-10">
+              <DetailItem icon={Calendar} title="Fecha">
+                Domingo 7 de Septiembre
+              </DetailItem>
+              <DetailItem icon={Clock} title="Hora">
+                1:40 PM
+              </DetailItem>
+              <DetailItem icon={MapPin} title="Ubicación">
+                Jardín Los Tulipanes <br />
+                <Button asChild size="lg" className="shadow-lg mt-2">
+                  <a
+                    href="https://maps.app.goo.gl/VHctJ9H4TUXQa2Bq8"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Como llegar
+                  </a>
+                </Button>
+              </DetailItem>
+            </CardContent>
+          </Card>
         </div>
+
+        {/* Personalized Message & RSVP */}
+        <div className="grid md:grid-cols-5 gap-12 mb-12 md:mb-20 items-center px-4 py-8 md:py-16">
+          <Card className="md:col-span-3 bg-card/90 backdrop-blur-sm p-8 border-primary/20">
+            <h3 className="text-2xl font-headline font-bold mb-4 text-primary-foreground/90">
+              Una nota de los futuros papás
+            </h3>
+            <p className="text-muted-foreground leading-loose">
+              Nuestros corazones están llenos de emoción! Estamos muy
+              agradecidos de tenerlos en nuestras vidas mientras comenzamos esta
+              nueva aventura. Su amor y apoyo significan el mundo para nosotros.
+              No podemos esperar para compartir este momento especial con todas
+              nuestras personas favoritas.
+              <br />
+              <br />
+              Con cariño,
+              <br />
+              Ricky & Mary
+            </p>
+          </Card>
+          <Card className="md:col-span-2 bg-secondary/70 p-8 text-center flex flex-col items-center justify-center border-primary/20 h-full">
+            <Send className="h-10 w-10 text-primary mb-4" />
+            <p className="text-muted-foreground mb-6">
+              Haznos saber si puedes asistir!
+            </p>
+            <Button asChild size="lg" className="shadow-lg">
+              <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                Confirmar asistencia
+              </a>
+            </Button>
+          </Card>
+        </div>
+
+        {/* Gift Registry */}
+        <section className="text-center mb-12 md:mb-20 px-4 py-8 md:py-16">
+          <Card className="inline-block p-8 bg-card/90 backdrop-blur-sm border-primary/20">
+            <div className="flex flex-col items-center gap-4">
+              <Gift className="h-10 w-10 text-primary" />
+              <h3 className="text-2xl font-headline font-bold">Regalos</h3>
+              <p className="text-muted-foreground max-w-md">
+                Tu presencia es el único regalo que necesitamos! Sin embargo, si
+                deseas consentir a nuestra dulce bebe, te agradeceríamos mucho
+                pañales <span className="font-bold">Dodot sensitive</span>,{" "}
+                <span className="font-bold">Bbtips sensitive</span>,{" "}
+                <span className="font-bold">Huggies ultraconfort</span> y{" "}
+                <span className="font-bold">kirkland</span> en etapas 1 a 3 💕
+              </p>
+            </div>
+          </Card>
+          <Image
+            src="/2.png"
+            alt="Winnie the Pooh themed landscape"
+            className="mx-auto mt-10 "
+            width={400}
+            height={300}
+          />
+        </section>
+
+        <footer className="text-center mt-16 text-muted-foreground text-sm px-4 py-8 md:py-16">
+          <p>Baby Shower Greeicy Mariel &copy; 2025</p>
+        </footer>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }
